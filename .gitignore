@@ -1,0 +1,40 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+dist/
+build/
+
+# Node
+node_modules/
+web/dist/
+*.tsbuildinfo
+
+# Densify 运行时
+.densify/
+output/
+
+# 本地构建缓存
+.uv-cache/
+.pytest-tmp/
+npm-cache/
+.npm-cache/
+
+# 本地配置与密钥
+densify.toml
+.env
+.env.*
+
+# macOS
+.DS_Store
+
+# 模型服务
+services/.venv/
+services/**/__pycache__/
+
+# 工具目录
+.workbuddy/

@@ -1,0 +1,80 @@
+# Densify 配置示例（可复制到 ~/.densify/config.toml 或 workspace/densify.toml）
+
+[app]
+language = "zh"
+sampling = "standard"
+target_chars = 2000
+budget_cny = 8.0
+allowed_roots = ["~/Movies", "~/Documents", "/Volumes"]
+default_style = "preset:知识科普"
+
+# ---------- ASR（千问 OpenAI Chat 兼容 / 小米 Audio / 阿里 NLS） ----------
+[providers.asr.qwen]
+type = "openai_chat_asr"       # 兼容别名 qwen_asr（POST /chat/completions + input_audio）
+base_url = "https://cn-beijing.maas.qianwenaiapi.com/compatible-mode/v1"
+model = "qwen-audio-3.1-asr-flash"
+api_key_ref = "env:DASHSCOPE_API_KEY"
+timeout_s = 900
+max_concurrency = 1
+
+[providers.asr.xiaomi]
+type = "xiaomi_audio"          # 同时兼容 openai_audio（POST /audio/transcriptions）
+base_url = "https://<xiaomi-endpoint>/v1"
+model = "whisper-large-v3"
+api_key_ref = "env:DENSIFY_ASR_KEY"
+timeout_s = 900
+max_concurrency = 1
+
+[providers.asr.aliyun]
+type = "aliyun_nls"
+region = "cn-shanghai"
+app_key = "<nls-app-key>"
+access_key_id = "<aliyun-ak>"
+access_key_secret_ref = "env:DENSIFY_ALIYUN_SK"
+timeout_s = 900
+max_concurrency = 1
+
+# ---------- OCR（默认进程内 RapidOCR，无需外部服务） ----------
+[providers.ocr.local]
+type = "rapidocr"
+timeout_s = 60
+max_concurrency = 2
+
+[providers.ocr.aliyun]
+type = "aliyun_ocr"
+endpoint = "https://ocr-api.cn-hangzhou.aliyuncs.com"
+access_key_id = "<aliyun-ak>"
+access_key_secret_ref = "env:DENSIFY_ALIYUN_SK"
+timeout_s = 60
+max_concurrency = 4
+
+# ---------- VLM / LLM（OpenAI 兼容，默认 qwen3.8-flash） ----------
+[providers.vlm.default]
+type = "openai_chat"
+base_url = "https://dashscope.aliyuncs.com/compatible-mode/v1"
+model = "qwen3.8-flash"
+api_key_ref = "env:DENSIFY_LLM_KEY"
+timeout_s = 180
+max_concurrency = 4
+supports_json_mode = true
+
+[providers.llm.default]
+type = "openai_chat"
+base_url = "https://dashscope.aliyuncs.com/compatible-mode/v1"
+model = "qwen3.8-flash"
+api_key_ref = "env:DENSIFY_LLM_KEY"
+timeout_s = 180
+max_concurrency = 2
+supports_json_mode = true
+
+[selection]
+asr = "asr.qwen"
+ocr = "ocr.local"
+vlm = "vlm.default"
+llm = "llm.default"
+
+[fallback]
+asr = []
+ocr = []
+vlm = []
+llm = []
